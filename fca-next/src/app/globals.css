@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 33% 95%;
+    --foreground: 240 24% 14%;
+    --card: 42 33% 95%;
+    --card-foreground: 240 24% 14%;
+    --popover: 42 33% 95%;
+    --popover-foreground: 240 24% 14%;
+    --primary: 222 74% 17%;
+    --primary-foreground: 42 33% 95%;
+    --secondary: 42 25% 90%;
+    --secondary-foreground: 240 24% 14%;
+    --muted: 42 20% 88%;
+    --muted-foreground: 240 8% 45%;
+    --accent: 0 74% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 20% 85%;
+    --input: 42 20% 88%;
+    --ring: 43 65% 47%;
+    --radius: 0.625rem;
+    --sidebar-background: 222 74% 17%;
+    --sidebar-foreground: 42 33% 95%;
+    --sidebar-primary: 43 65% 47%;
+    --sidebar-primary-foreground: 222 74% 17%;
+    --sidebar-accent: 222 60% 22%;
+    --sidebar-accent-foreground: 42 33% 95%;
+    --sidebar-border: 222 50% 25%;
+    --sidebar-ring: 43 65% 47%;
+
+    /* FCA Custom Properties */
+    --cuban-blue: #0b1f4b;
+    --cuban-red: #cc2020;
+    --capablanca-gold: #c8952a;
+    --ivory: #f5f2ec;
+    --text-primary: #1a1a2c;
+    --text-secondary: #6b6b7b;
+    --border-light: #ddd6c8;
+  }
+
+  .dark {
+    --background: 222 74% 17%;
+    --foreground: 42 33% 95%;
+    --card: 222 60% 22%;
+    --card-foreground: 42 33% 95%;
+    --popover: 222 60% 22%;
+    --popover-foreground: 42 33% 95%;
+    --primary: 43 65% 47%;
+    --primary-foreground: 222 74% 17%;
+    --secondary: 222 50% 25%;
+    --secondary-foreground: 42 33% 95%;
+    --muted: 222 50% 25%;
+    --muted-foreground: 42 20% 75%;
+    --accent: 0 74% 46%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 50% 25%;
+    --input: 222 50% 25%;
+    --ring: 43 65% 47%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-text-primary font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-bold tracking-tight;
+  }
+
+  h1 {
+    @apply text-[clamp(44px,5vw,72px)] leading-[0.95];
+  }
+
+  h2 {
+    @apply text-[clamp(32px,3.6vw,52px)] leading-[1.05];
+  }
+
+  h3 {
+    @apply text-[clamp(22px,2.2vw,30px)] leading-[1.15];
+  }
+
+  .font-mono {
+    font-feature-settings: 'tnum' 1, 'zero' 1;
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    @apply px-[6vw] md:px-[5vw] sm:px-[4vw];
+  }
+
+  .heading-gold-rule {
+    @apply relative;
+  }
+
+  .heading-gold-rule::after {
+    content: '';
+    @apply absolute -bottom-4 left-0 w-[12vw] h-[2px] bg-capablanca-gold;
+  }
+
+  .badge-gm {
+    @apply bg-capablanca-gold/20 text-capablanca-gold border border-capablanca-gold/40;
+  }
+
+  .badge-im {
+    @apply bg-silver/20 text-text-secondary border border-silver/40;
+  }
+
+  .badge-fm {
+    @apply bg-bronze/20 text-bronze border border-bronze/40;
+  }
+
+  .btn-primary {
+    @apply bg-cuban-red text-white px-6 py-3 rounded-lg font-medium hover:bg-cuban-red/90 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply border-2 border-current px-6 py-3 rounded-lg font-medium hover:bg-current hover:text-cuban-blue transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wide uppercase;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 bg-capablanca-gold transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .grain-overlay {
+    @apply fixed inset-0 pointer-events-none opacity-[0.04] mix-blend-multiply z-[9999];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-capablanca-gold via-yellow-500 to-capablanca-gold bg-clip-text text-transparent;
+  }
+
+  .bg-chess-pattern {
+    background-image: linear-gradient(
+        45deg,
+        rgba(11, 31, 75, 0.03) 25%,
+        transparent 25%
+      ),
+      linear-gradient(-45deg, rgba(11, 31, 75, 0.03) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(11, 31, 75, 0.03) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(11, 31, 75, 0.03) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  }
+}
